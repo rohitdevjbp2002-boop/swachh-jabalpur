@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swachh Jabalpur – Smart Waste Management</title>
+
+  <!-- Beginner-friendly Google Fonts with offline system font fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle Eco-Friendly Floating Green Leaves Background -->
+  <div class="floating-leaves-bg" aria-hidden="true">
+    <svg class="leaf leaf-1" viewBox="0 0 32 32"><path d="M27 5C14 5 6 13 6 25c12 0 21-8 21-20z" fill="currentColor"/><path d="M6 25c6-6 12-12 18-17" stroke="#ffffff" stroke-width="1.6" fill="none" opacity="0.55"/></svg>
+    <svg class="leaf leaf-2" viewBox="0 0 32 32"><path d="M27 5C14 5 6 13 6 25c12 0 21-8 21-20z" fill="currentColor"/><path d="M6 25c6-6 12-12 18-17" stroke="#ffffff" stroke-width="1.6" fill="none" opacity="0.55"/></svg>
+    <svg class="leaf leaf-3" viewBox="0 0 32 32"><path d="M27 5C14 5 6 13 6 25c12 0 21-8 21-20z" fill="currentColor"/></svg>
+    <svg class="leaf leaf-4" viewBox="0 0 32 32"><path d="M27 5C14 5 6 13 6 25c12 0 21-8 21-20z" fill="currentColor"/></svg>
+    <svg class="leaf leaf-5" viewBox="0 0 32 32"><path d="M27 5C14 5 6 13 6 25c12 0 21-8 21-20z" fill="currentColor"/><path d="M6 25c6-6 12-12 18-17" stroke="#ffffff" stroke-width="1.6" fill="none" opacity="0.55"/></svg>
+    <svg class="leaf leaf-6" viewBox="0 0 32 32"><path d="M27 5C14 5 6 13 6 25c12 0 21-8 21-20z" fill="currentColor"/></svg>
+    <svg class="leaf leaf-7" viewBox="0 0 32 32"><path d="M27 5C14 5 6 13 6 25c12 0 21-8 21-20z" fill="currentColor"/></svg>
+  </div>
+
+  <!-- Celebratory Eco Points Floating Toast -->
+  <div class="eco-celebrate-toast hidden" id="ecoCelebrateToast" role="status" aria-live="polite"></div>
+
+  <!-- ======================== NAVIGATION BAR ======================== -->
+  <header class="navbar" id="top">
+    <div class="container nav-container">
+      <a href="#home" class="brand">
+        <span class="brand-icon" aria-hidden="true">🌿</span>
+        <div class="brand-text">
+          <span class="brand-title" data-i18n="brandTitle">Swachh Jabalpur</span>
+          <span class="brand-sub" data-i18n="brandSub">Smart Waste Management</span>
+        </div>
+      </a>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <!-- Navigation Links -->
+      <nav class="nav-links" id="navLinks">
+        <a href="#dashboard" data-i18n="navDashboard">Dashboard</a>
+        <a href="#track-complaint" data-i18n="navTrack">Track</a>
+        <a href="#report" data-i18n="navReport">Report</a>
+        <a href="#admin" data-i18n="navAdmin">Admin</a>
+        <a href="#hotspots" data-i18n="navHotspots">Hotspots</a>
+        <a href="#classifier" data-i18n="navClassifier">Classifier</a>
+        <a href="#ecopoints" data-i18n="navEcoPoints">Eco Points</a>
+
+        <!-- Live Eco Points Pill in Navbar -->
+        <div class="nav-eco-pill" id="navEcoPill" title="Your Simulated Eco Points">
+          <span>🌱</span>
+          <span id="navPointsCount">120</span>
+          <span data-i18n="ptsShort">pts</span>
+        </div>
+
+        <!-- English / Hindi Language Toggle Button -->
+        <button class="lang-btn" id="langToggle" type="button">
+          🌐 हिंदी
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================== 1. HERO / HOME SECTION ======================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hackathon-badge hero-anim delay-1" data-i18n="heroBadge">
+            🏆 Interschool AI Hackathon Prototype • Simulated Data
+          </div>
+          <h1 class="hero-anim delay-2" data-i18n="heroTitle">Swachh Jabalpur</h1>
+          <p class="hero-tagline hero-anim delay-3" data-i18n="heroTagline">
+            "Clean Jabalpur, Green Jabalpur"
+          </p>
+          <p class="hero-desc hero-anim delay-4" data-i18n="heroDesc">
+            A smart civic-tech platform empowering citizens and students of Jabalpur
+            to report waste hotspots, sort recyclable materials, and earn Eco Points
+            for a greener Sanskardhani.
+          </p>
+          <div class="hero-actions hero-anim delay-5">
+            <a href="#report" class="btn btn-primary" data-i18n="btnReportNow">
+              📢 Report Garbage
+            </a>
+            <a href="#classifier" class="btn btn-outline" data-i18n="btnTryClassifier">
+              ♻️ Try Waste Classifier
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick City Cleanliness Snapshot Card -->
+        <div class="hero-visual hero-anim delay-4">
+          <div class="city-snapshot-card">
+            <div class="snapshot-header">
+              <span class="snapshot-title" data-i18n="snapshotTitle">
+                Jabalpur Cleanliness Pulse
+              </span>
+              <span class="sim-pill" data-i18n="simLabel">Simulated</span>
+            </div>
+            <div class="snapshot-score-wrap">
+              <div class="score-circle">
+                <span class="score-value" id="cleanlinessScore">78%</span>
+                <span class="score-label" data-i18n="cleanIndex">Clean Index</span>
+              </div>
+              <div class="snapshot-highlights">
+                <div class="highlight-item">
+                  <span>📍</span>
+                  <span data-i18n="snapshotAreas">12 Active Localities</span>
+                </div>
+                <div class="highlight-item">
+                  <span>♻️</span>
+                  <span id="heroRecycledText">1,450 kg Recycled</span>
+                </div>
+                <div class="highlight-item">
+                  <span>🤝</span>
+                  <span data-i18n="snapshotVolunteers">Student Eco-Club Ready</span>
+                </div>
+              </div>
+            </div>
+            <p class="snapshot-note" data-i18n="snapshotNote">
+              * Metrics update live when you submit a complaint or classify waste.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 2. CITY CLEANLINESS DASHBOARD ======================== -->
+    <section class="section section-alt reveal-section" id="dashboard">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="dashTag">Live Overview • Simulated Demo</span>
+            <h2 data-i18n="dashTitle">City Cleanliness Dashboard</h2>
+            <p class="section-subtitle" data-i18n="dashSubtitle">
+              Track reported waste issues, resolution progress, and recycled waste across Jabalpur.
+            </p>
+          </div>
+          <button class="btn btn-small btn-outline" id="resetDemoBtn" type="button" data-i18n="btnResetDemo">
+            🔄 Reset Demo Data
+          </button>
+        </div>
+
+        <!-- 4 Main Stat Cards -->
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon bg-green-soft">📋</div>
+            <div class="stat-info">
+              <p class="stat-label" data-i18n="statTotal">Total Complaints</p>
+              <h3 class="stat-number" id="totalComplaints">0</h3>
+              <span class="stat-sub" data-i18n="statTotalSub">Saved in localStorage</span>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon bg-emerald-soft">✅</div>
+            <div class="stat-info">
+              <p class="stat-label" data-i18n="statResolved">Resolved Complaints</p>
+              <h3 class="stat-number" id="resolvedComplaints">0</h3>
+              <span class="stat-sub" id="resolvedRateText">0% resolution rate</span>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon bg-amber-soft">⏳</div>
+            <div class="stat-info">
+              <p class="stat-label" data-i18n="statPending">Pending Complaints</p>
+              <h3 class="stat-number" id="pendingComplaints">0</h3>
+              <span class="stat-sub" id="pendingSubText" data-i18n="statPendingSub">Awaiting pickup</span>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon bg-teal-soft">♻️</div>
+            <div class="stat-info">
+              <p class="stat-label" data-i18n="statRecycled">Recycled Waste</p>
+              <h3 class="stat-number"><span id="recycledKg">1450</span> kg</h3>
+              <span class="stat-sub" data-i18n="statRecycledSub">Simulated city total</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Recycled Waste Breakdown + Recent Complaints Tracker -->
+        <div class="dashboard-bottom-grid">
+          <!-- Recycled Waste Statistics Card -->
+          <div class="card">
+            <div class="card-head">
+              <h3 data-i18n="recycleStatsTitle">Recycled Waste Statistics (kg)</h3>
+              <span class="sim-pill" data-i18n="simLabel">Simulated</span>
+            </div>
+            <div class="progress-list">
+              <div class="progress-item">
+                <div class="progress-meta">
+                  <span data-i18n="catPlastic">🧴 Plastic</span>
+                  <span id="statPlasticKg">420 kg</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="barPlastic" style="width: 72%"></div>
+                </div>
+              </div>
+
+              <div class="progress-item">
+                <div class="progress-meta">
+                  <span data-i18n="catPaper">📄 Paper & Cardboard</span>
+                  <span id="statPaperKg">380 kg</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="barPaper" style="width: 65%"></div>
+                </div>
+              </div>
+
+              <div class="progress-item">
+                <div class="progress-meta">
+                  <span data-i18n="catFood">🍎 Food / Organic Compost</span>
+                  <span id="statFoodKg">340 kg</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="barFood" style="width: 58%"></div>
+                </div>
+              </div>
+
+              <div class="progress-item">
+                <div class="progress-meta">
+                  <span data-i18n="catGlass">🍾 Glass</span>
+                  <span id="statGlassKg">180 kg</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="barGlass" style="width: 34%"></div>
+                </div>
+              </div>
+
+              <div class="progress-item">
+                <div class="progress-meta">
+                  <span data-i18n="catMetal">🥫 Metal</span>
+                  <span id="statMetalKg">130 kg</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="barMetal" style="width: 26%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Complaints List (Demonstrates Live localStorage + Quick Track) -->
+          <div class="card">
+            <div class="card-head">
+              <h3 data-i18n="recentComplaintsTitle">Recent Citizen Reports</h3>
+              <span class="badge-count" id="recentCountBadge">0</span>
+            </div>
+            <div class="complaints-list" id="complaintsList">
+              <!-- Populated dynamically by script.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Track Complaint Section Inside Dashboard -->
+        <div class="card track-card" id="track-complaint">
+          <div class="card-head track-head">
+            <div>
+              <span class="section-tag" data-i18n="trackTag">Live Status Checker</span>
+              <h3 data-i18n="trackTitle">🔍 Track Your Complaint</h3>
+              <p class="track-subtitle" data-i18n="trackSubtitle">
+                Enter your unique Complaint ID (for example, JBP-1001) to view its current status and details.
+              </p>
+            </div>
+            <span class="sim-pill" data-i18n="trackSavedNote">Saved in localStorage</span>
+          </div>
+
+          <form class="track-form" id="trackForm">
+            <input
+              type="text"
+              id="trackInput"
+              placeholder="Enter Complaint ID (e.g., JBP-1001)"
+              data-i18n-placeholder="phTrackId"
+              required
+            />
+            <button type="submit" class="btn btn-primary" data-i18n="btnTrack">
+              🔍 Track Status
+            </button>
+          </form>
+
+          <div class="track-quick-wrap">
+            <span class="track-quick-label" data-i18n="trackQuickLabel">Quick test IDs:</span>
+            <div class="track-quick-ids" id="trackQuickIds">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+
+          <div class="track-result-box" id="trackResultBox" aria-live="polite">
+            <p class="track-empty-msg" data-i18n="trackPromptMsg">
+              Enter a Complaint ID above or click any quick ID pill to inspect its full timeline.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 3. REPORT GARBAGE SECTION ======================== -->
+    <section class="section reveal-section" id="report">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="reportTag">Citizen Action • +20 Eco Points</span>
+            <h2 data-i18n="reportTitle">Report Garbage Problem</h2>
+            <p class="section-subtitle" data-i18n="reportSubtitle">
+              Spot waste overflow or littering in Jabalpur? Submit a quick demo report below.
+            </p>
+          </div>
+        </div>
+
+        <div class="report-grid">
+          <!-- Report Form -->
+          <form class="card report-form" id="complaintForm">
+            <div class="form-group">
+              <label for="citizenName" data-i18n="lblName">Your Name (Optional)</label>
+              <input
+                type="text"
+                id="citizenName"
+                name="citizenName"
+                placeholder="e.g., Aarav Sharma"
+                data-i18n-placeholder="phName"
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="localitySelect" data-i18n="lblArea">Area / Locality in Jabalpur *</label>
+                <select id="localitySelect" name="locality" required>
+                  <option value="" data-i18n="optSelectArea">-- Select Jabalpur Area --</option>
+                  <option value="Wright Town">Wright Town (राइट टाउन)</option>
+                  <option value="Napier Town">Napier Town (नेपियर टाउन)</option>
+                  <option value="Civil Lines">Civil Lines (सिविल लाइंस)</option>
+                  <option value="Vijay Nagar">Vijay Nagar (विजय नगर)</option>
+                  <option value="Sadar Bazaar">Sadar Bazaar (सदर बाजार)</option>
+                  <option value="Garha">Garha (गढ़ा)</option>
+                  <option value="Madan Mahal">Madan Mahal (मदन महल)</option>
+                  <option value="Gwarighat">Gwarighat (ग्वारीघाट)</option>
+                  <option value="Adhartal">Adhartal (अधारताल)</option>
+                  <option value="Ranjhi">Ranjhi (रांझी)</option>
+                  <option value="Gorakhpur">Gorakhpur (गोरखपुर)</option>
+                  <option value="Tilwara Ghat">Tilwara Ghat (तिलवारा घाट)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="problemSelect" data-i18n="lblProblem">Garbage Problem *</label>
+                <select id="problemSelect" name="problem" required>
+                  <option value="" data-i18n="optSelectProblem">-- Select Problem --</option>
+                  <option value="Overflowing Dustbin" data-i18n="probDustbin">Overflowing Dustbin</option>
+                  <option value="Roadside Littering" data-i18n="probLitter">Roadside Littering</option>
+                  <option value="Plastic Waste Pile" data-i18n="probPlastic">Plastic Waste Pile</option>
+                  <option value="Blocked Drain" data-i18n="probDrain">Blocked Drain</option>
+                  <option value="Missed Garbage Pickup" data-i18n="probPickup">Missed Garbage Pickup</option>
+                  <option value="Open Waste Burning" data-i18n="probBurning">Open Waste Burning</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="problemDesc" data-i18n="lblDesc">Short Description *</label>
+              <textarea
+                id="problemDesc"
+                name="description"
+                rows="3"
+                required
+                placeholder="Describe the landmark or issue briefly..."
+                data-i18n-placeholder="phDesc"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="btnSubmitComplaint">
+              🚀 Submit Complaint (+20 Eco Points)
+            </button>
+
+            <!-- Success Message Banner (hidden until submit) -->
+            <div class="success-banner hidden" id="reportSuccess" role="status">
+              <span class="success-icon">🎉</span>
+              <div class="success-body">
+                <div class="success-top-row">
+                  <strong data-i18n="successTitle">Complaint Submitted Successfully!</strong>
+                  <span class="complaint-id-badge" id="successComplaintId">JBP-1006</span>
+                </div>
+                <p id="successDetails"></p>
+                <button type="button" class="btn btn-small btn-outline success-track-btn" id="trackNewBtn" data-i18n="btnTrackNew">
+                  🔍 Track This Complaint
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Helpful Tips Card beside form -->
+          <aside class="card report-info-card">
+            <h3 data-i18n="howWorksTitle">How Smart Reporting Works</h3>
+            <ul class="steps-list">
+              <li>
+                <span class="step-num">1</span>
+                <span data-i18n="step1">Pick your Jabalpur locality and describe the waste problem.</span>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <span data-i18n="step2">Your demo report is saved locally in your browser (localStorage).</span>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <span data-i18n="step3">You get a unique Complaint ID and earn +20 Eco Points (awarded once per complaint)!</span>
+              </li>
+              <li>
+                <span class="step-num">4</span>
+                <span data-i18n="step4">Track your ID in the Dashboard or update its status in the Demo Admin Dashboard.</span>
+              </li>
+            </ul>
+            <div class="demo-notice" data-i18n="demoNotice">
+              ℹ️ Note: This is an offline-friendly student hackathon prototype. No real government server is contacted.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 3B. DEMO ADMIN DASHBOARD ======================== -->
+    <section class="section section-alt reveal-section" id="admin">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="adminTag">Municipal Demo Panel • Simulated</span>
+            <h2 data-i18n="adminTitle">Demo Admin Dashboard</h2>
+            <p class="section-subtitle" data-i18n="adminSubtitle">
+              Review all citizen complaints and update their status between Pending, In Progress, and Resolved.
+            </p>
+          </div>
+          <span class="sim-banner-pill" data-i18n="adminDemoBadge">🛠️ Demo Mode (No Login Required)</span>
+        </div>
+
+        <div class="card admin-card">
+          <div class="admin-toolbar">
+            <div class="admin-filters">
+              <label for="adminStatusFilter" class="sr-only">Filter by status</label>
+              <select id="adminStatusFilter">
+                <option value="All" data-i18n="filterAll">All Statuses</option>
+                <option value="Pending" data-i18n="statusPending">Pending</option>
+                <option value="In Progress" data-i18n="statusInProgress">In Progress</option>
+                <option value="Resolved" data-i18n="statusResolved">Resolved</option>
+              </select>
+
+              <input
+                type="text"
+                id="adminSearchInput"
+                placeholder="Search by ID or locality..."
+                data-i18n-placeholder="phAdminSearch"
+              />
+            </div>
+
+            <div class="admin-summary-pills" id="adminSummaryPills">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+
+          <div class="admin-feedback hidden" id="adminFeedback" role="status"></div>
+
+          <div class="admin-list" id="adminComplaintsList">
+            <!-- Populated dynamically by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 4. GARBAGE HOTSPOT MAP ======================== -->
+    <section class="section reveal-section" id="hotspots">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="hotspotTag">Simulated Geo-Visual • Jabalpur</span>
+            <h2 data-i18n="hotspotTitle">Garbage Hotspot Map</h2>
+            <p class="section-subtitle" data-i18n="hotspotSubtitle">
+              Interactive visual map & locality cards showing sample waste hotspots (Simulated Demo Data).
+            </p>
+          </div>
+          <span class="sim-banner-pill" data-i18n="simBanner">⚠️ Sample Data is Simulated</span>
+        </div>
+
+        <div class="hotspot-layout">
+          <!-- Visual Interactive SVG Map of Jabalpur -->
+          <div class="card map-card">
+            <div class="map-legend">
+              <span><i class="dot dot-high"></i> <span data-i18n="sevHigh">High Priority</span></span>
+              <span><i class="dot dot-med"></i> <span data-i18n="sevMed">Medium</span></span>
+              <span><i class="dot dot-low"></i> <span data-i18n="sevLow">Low / Clean</span></span>
+            </div>
+
+            <div class="jabalpur-map" aria-label="Simulated Jabalpur Hotspot Map">
+              <!-- Decorative Narmada River & City Grid SVG -->
+              <svg class="map-bg-svg" viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true">
+                <!-- Soft green city terrain -->
+                <rect width="600" height="380" rx="16" fill="#ecfdf5" />
+                <!-- City roads -->
+                <path d="M 40 90 Q 250 110 560 70" stroke="#bbf7d0" stroke-width="6" fill="none" />
+                <path d="M 90 30 L 210 290" stroke="#bbf7d0" stroke-width="5" fill="none" />
+                <path d="M 320 20 L 340 270" stroke="#bbf7d0" stroke-width="5" fill="none" />
+                <path d="M 110 190 L 500 190" stroke="#d1fae5" stroke-width="6" fill="none" />
+                <!-- Narmada River curve at south -->
+                <path
+                  d="M 0 320 Q 150 280 300 325 T 600 305 L 600 380 L 0 380 Z"
+                  fill="#bae6fd"
+                  opacity="0.7"
+                />
+                <text x="230" y="355" fill="#0369a1" font-size="13" font-weight="600">
+                  🌊 Narmada River (Gwarighat / Tilwara)
+                </text>
+              </svg>
+
+              <!-- Interactive Hotspot Pins (positioned via percentage) -->
+              <button class="map-pin pin-high" style="top: 28%; left: 48%;" data-hotspot="Sadar Bazaar" type="button">
+                <span class="pin-pulse"></span>
+                <span class="pin-dot">!</span>
+                <span class="pin-label">Sadar Bazaar</span>
+              </button>
+
+              <button class="map-pin pin-high" style="top: 42%; left: 26%;" data-hotspot="Garha" type="button">
+                <span class="pin-pulse"></span>
+                <span class="pin-dot">!</span>
+                <span class="pin-label">Garha</span>
+              </button>
+
+              <button class="map-pin pin-med" style="top: 20%; left: 32%;" data-hotspot="Vijay Nagar" type="button">
+                <span class="pin-dot">•</span>
+                <span class="pin-label">Vijay Nagar</span>
+              </button>
+
+              <button class="map-pin pin-med" style="top: 46%; left: 56%;" data-hotspot="Wright Town" type="button">
+                <span class="pin-dot">•</span>
+                <span class="pin-label">Wright Town</span>
+              </button>
+
+              <button class="map-pin pin-med" style="top: 18%; left: 72%;" data-hotspot="Adhartal" type="button">
+                <span class="pin-dot">•</span>
+                <span class="pin-label">Adhartal</span>
+              </button>
+
+              <button class="map-pin pin-low" style="top: 72%; left: 46%;" data-hotspot="Gwarighat" type="button">
+                <span class="pin-dot">✓</span>
+                <span class="pin-label">Gwarighat</span>
+              </button>
+            </div>
+
+            <!-- Selected Pin Quick Details -->
+            <div class="map-selected-box" id="mapSelectedBox">
+              <span data-i18n="mapClickHint">
+                👆 Click any pin on the Jabalpur map or a card to inspect simulated hotspot details.
+              </span>
+            </div>
+          </div>
+
+          <!-- Visual Location Cards Grid -->
+          <div class="hotspot-cards-grid" id="hotspotCardsGrid">
+            <!-- Rendered by script.js so language switches cleanly -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 5. SMART WASTE CLASSIFIER ======================== -->
+    <section class="section section-alt reveal-section" id="classifier">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="classTag">AI-Inspired Sorting Guide • +5 Eco Points</span>
+            <h2 data-i18n="classTitle">Smart Waste Classifier</h2>
+            <p class="section-subtitle" data-i18n="classSubtitle">
+              Select a waste item below to see its category, dustbin color, and eco-friendly disposal tip.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5 Waste Selection Buttons -->
+        <div class="waste-selector-grid" id="wasteButtons">
+          <button class="waste-btn" data-waste="plastic" type="button">
+            <span class="waste-emoji">🧴</span>
+            <span class="waste-name" data-i18n="wPlastic">Plastic</span>
+          </button>
+
+          <button class="waste-btn" data-waste="paper" type="button">
+            <span class="waste-emoji">📄</span>
+            <span class="waste-name" data-i18n="wPaper">Paper</span>
+          </button>
+
+          <button class="waste-btn" data-waste="glass" type="button">
+            <span class="waste-emoji">🍾</span>
+            <span class="waste-name" data-i18n="wGlass">Glass</span>
+          </button>
+
+          <button class="waste-btn" data-waste="food" type="button">
+            <span class="waste-emoji">🍎</span>
+            <span class="waste-name" data-i18n="wFood">Food Waste</span>
+          </button>
+
+          <button class="waste-btn" data-waste="metal" type="button">
+            <span class="waste-emoji">🥫</span>
+            <span class="waste-name" data-i18n="wMetal">Metal</span>
+          </button>
+        </div>
+
+        <!-- Classification Output Card -->
+        <div class="card classifier-result" id="classifierResult">
+          <div class="classifier-placeholder" id="classifierPlaceholder">
+            <span>🤖</span>
+            <p data-i18n="classPrompt">
+              Click any waste type above (Plastic, Paper, Glass, Food Waste, or Metal) to classify it!
+            </p>
+          </div>
+
+          <div class="classifier-details hidden" id="classifierDetails">
+            <div class="result-top">
+              <div class="result-title-wrap">
+                <span class="result-icon" id="resIcon">🧴</span>
+                <div>
+                  <h3 id="resItemName">Plastic</h3>
+                  <span class="category-badge" id="resCategory">Dry Recyclable Waste</span>
+                </div>
+              </div>
+              <div class="bin-badge" id="resBinBadge">🔵 Blue Dustbin</div>
+            </div>
+
+            <div class="result-grid">
+              <div class="result-box">
+                <h4 data-i18n="lblDisposal">Disposal Suggestion</h4>
+                <p id="resSuggestion"></p>
+              </div>
+              <div class="result-box">
+                <h4 data-i18n="lblImpact">Why It Matters</h4>
+                <p id="resImpact"></p>
+              </div>
+            </div>
+
+            <div class="eco-bonus-note" id="classifierBonusNote">
+              🌱 +5 Eco Points earned for learning proper waste segregation!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 6. ECO POINTS & LEADERBOARD ======================== -->
+    <section class="section reveal-section" id="ecopoints">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="ecoTag">Gamified Green Rewards • Simulated</span>
+            <h2 data-i18n="ecoTitle">Eco Points & Jabalpur Leaderboard</h2>
+            <p class="section-subtitle" data-i18n="ecoSubtitle">
+              Earn simulated Eco Points by reporting garbage problems and using the Waste Classifier.
+            </p>
+          </div>
+        </div>
+
+        <div class="eco-grid">
+          <!-- User's Eco Profile Card -->
+          <div class="card eco-profile-card">
+            <div class="eco-score-banner">
+              <div>
+                <span class="eco-label" data-i18n="yourEcoScore">Your Simulated Eco Points</span>
+                <div class="eco-big-num">
+                  <span id="userEcoPoints">120</span> <small data-i18n="ptsShort">pts</small>
+                </div>
+              </div>
+              <div class="eco-rank-badge" id="userBadgeTitle">🌱 Green Starter</div>
+            </div>
+
+            <div class="eco-level-bar">
+              <div class="progress-meta">
+                <span data-i18n="nextLevel">Next Milestone: 250 pts (Eco Champion)</span>
+                <span id="ecoProgressPct">48%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="ecoProgressBar" style="width: 48%"></div>
+              </div>
+            </div>
+
+            <div class="earn-rules">
+              <h4 data-i18n="howToEarn">How to Earn Simulated Eco Points:</h4>
+              <ul>
+                <li data-i18n="earn1">📢 Report a garbage issue: <strong>+20 pts</strong></li>
+                <li data-i18n="earn2">♻️ Classify a waste item: <strong>+5 pts</strong></li>
+                <li data-i18n="earn3">✅ Verify / resolve a demo report: <strong>+10 pts</strong></li>
+              </ul>
+            </div>
+
+            <button class="btn btn-outline btn-full" id="pledgeBtn" type="button" data-i18n="btnPledge">
+              🤝 Take Clean Jabalpur Pledge (+10 pts)
+            </button>
+          </div>
+
+          <!-- Leaderboard Card -->
+          <div class="card">
+            <div class="card-head">
+              <h3 data-i18n="leaderboardTitle">Top Eco Champions (Simulated)</h3>
+              <span class="sim-pill" data-i18n="simLabel">Simulated</span>
+            </div>
+            <div class="leaderboard-list" id="leaderboardList">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <strong data-i18n="footerBrand">🌿 Swachh Jabalpur – Smart Waste Management</strong>
+        <p data-i18n="footerSub">
+          Built for Interschool AI Hackathon • Clean Jabalpur, Green Jabalpur
+        </p>
+      </div>
+      <div class="footer-meta">
+        <span data-i18n="footerNote">Simulated Data • Stored locally with localStorage</span>
+        <a href="#top" class="back-top" data-i18n="backToTop">↑ Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
